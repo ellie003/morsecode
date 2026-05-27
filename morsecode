@@ -1,0 +1,112 @@
+int botaoPonto = 2;
+int botaoTraco = 3;
+
+int ledPonto = 8;
+int ledTraco = 9;
+
+String morse = "";
+
+bool ultimoPonto = HIGH;
+bool ultimoTraco = HIGH;
+
+unsigned long ultimoTempo = 0;
+
+int tempoLetra = 1000;
+
+void setup() {
+
+  pinMode(botaoPonto, INPUT_PULLUP);
+  pinMode(botaoTraco, INPUT_PULLUP);
+
+  pinMode(ledPonto, OUTPUT);
+  pinMode(ledTraco, OUTPUT);
+
+
+  Serial.begin(9600);
+
+  Serial.println("=== SISTEMA MORSE ===");
+}
+
+void loop() {
+
+  bool estadoPonto = digitalRead(botaoPonto);
+  bool estadoTraco = digitalRead(botaoTraco);
+
+
+  if (estadoPonto == LOW && ultimoPonto == HIGH) {
+
+    digitalWrite(ledPonto, HIGH);
+
+    morse += ".";
+
+    Serial.print(".");
+
+    ultimoTempo = millis();
+  }
+
+  if (estadoPonto == HIGH && ultimoPonto == LOW) {
+
+    digitalWrite(ledPonto, LOW);
+  }
+
+  if (estadoTraco == LOW && ultimoTraco == HIGH) {
+
+    digitalWrite(ledTraco, HIGH);
+
+    morse += "-";
+
+    Serial.print("-");
+
+    ultimoTempo = millis();
+  }
+
+  if (estadoTraco == HIGH && ultimoTraco == LOW) {
+
+    digitalWrite(ledTraco, LOW);
+  }
+
+  if (morse.length() > 0 &&
+      millis() - ultimoTempo > tempoLetra) {
+
+    Serial.print(" = ");
+
+    traduzirMorse(morse);
+
+    morse = "";
+  }
+
+  ultimoPonto = estadoPonto;
+  ultimoTraco = estadoTraco;
+}
+
+void traduzirMorse(String codigo) {
+
+  if (codigo == ".-") Serial.println("A");
+  else if (codigo == "-...") Serial.println("B");
+  else if (codigo == "-.-.") Serial.println("C");
+  else if (codigo == "-..") Serial.println("D");
+  else if (codigo == ".") Serial.println("E");
+  else if (codigo == "..-.") Serial.println("F");
+  else if (codigo == "--.") Serial.println("G");
+  else if (codigo == "....") Serial.println("H");
+  else if (codigo == "..") Serial.println("I");
+  else if (codigo == ".---") Serial.println("J");
+  else if (codigo == "-.-") Serial.println("K");
+  else if (codigo == ".-..") Serial.println("L");
+  else if (codigo == "--") Serial.println("M");
+  else if (codigo == "-.") Serial.println("N");
+  else if (codigo == "---") Serial.println("O");
+  else if (codigo == ".--.") Serial.println("P");
+  else if (codigo == "--.-") Serial.println("Q");
+  else if (codigo == ".-.") Serial.println("R");
+  else if (codigo == "...") Serial.println("S");
+  else if (codigo == "-") Serial.println("T");
+  else if (codigo == "..-") Serial.println("U");
+  else if (codigo == "...-") Serial.println("V");
+  else if (codigo == ".--") Serial.println("W");
+  else if (codigo == "-..-") Serial.println("X");
+  else if (codigo == "-.--") Serial.println("Y");
+  else if (codigo == "--..") Serial.println("Z");
+
+  else Serial.println("?");
+}
